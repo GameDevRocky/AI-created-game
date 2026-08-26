@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6efe3">
+  <title>Hidden in Plain Sight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Hidden in Plain Sight home">
+        <span class="brand-mark" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <span>Hidden in<br>Plain Sight</span>
+      </a>
+      <button class="text-button" id="howToButton" type="button">How to play</button>
+    </header>
+
+    <main>
+      <section class="welcome-view" id="welcomeView">
+        <div class="welcome-copy">
+          <p class="eyebrow">A word search with a reveal</p>
+          <h1>Find the words.<br><em>See the picture.</em></h1>
+          <p class="intro">Every word you uncover paints part of a hidden silhouette. Can you name it before the whole picture appears?</p>
+
+          <div class="puzzle-source-card">
+            <div class="folder-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 7.5h7l2-2h9v14H3z"/></svg>
+            </div>
+            <div>
+              <h2 id="libraryTitle">Loading puzzle folder…</h2>
+              <p id="libraryStatus">Looking for silhouettes in <code>puzzles/</code></p>
+              <small>Dark areas become hidden words. Each filename becomes its answer.</small>
+            </div>
+          </div>
+          <button class="primary-button play-button" id="playButton" type="button" disabled>Play puzzles <span aria-hidden="true">→</span></button>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="letter-cloud" id="letterCloud"></div>
+          <div class="hero-note">The shape only appears<br>as you find each word.</div>
+        </div>
+      </section>
+
+      <section class="game-view" id="gameView" hidden>
+        <div class="game-topline">
+          <button class="back-button" id="backButton" type="button"><span aria-hidden="true">←</span> Puzzles</button>
+          <div class="puzzle-count" id="puzzleCount">Puzzle 1 of 1</div>
+          <button class="icon-button" id="shuffleButton" type="button" title="Remix this puzzle" aria-label="Remix this puzzle">
+            <svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20l5.5-5.5M21 3l-7.5 7.5M15 16.5l2 2c1 1 2 1.5 4 1.5M4 4c2 0 3 .5 4 1.5l2 2"/></svg>
+          </button>
+        </div>
+
+        <div class="game-layout">
+          <section class="board-panel" aria-label="Word search board">
+            <div class="board-heading">
+              <div>
+                <p class="eyebrow">Hidden silhouette</p>
+                <h1>What do you see?</h1>
+              </div>
+              <div class="progress-ring" id="progressRing" style="--progress: 0">
+                <span id="progressValue">0%</span>
+              </div>
+            </div>
+            <div class="board-wrap" id="boardWrap">
+              <div class="board" id="board" role="grid" aria-label="Letter grid"></div>
+            </div>
+            <p class="selection-help">Drag across letters horizontally, vertically, or diagonally.</p>
+          </section>
+
+          <aside class="game-sidebar">
+            <section class="words-card">
+              <div class="card-title-row">
+                <h2>Words to find</h2>
+                <span id="wordCounter">0 / 0</span>
+              </div>
+              <div class="word-list" id="wordList"></div>
+            </section>
+
+            <section class="guess-card">
+              <p class="eyebrow">Know the picture?</p>
+              <h2>Take a guess anytime.</h2>
+              <form id="guessForm">
+                <label class="sr-only" for="guessInput">Your picture guess</label>
+                <div class="guess-row">
+                  <input id="guessInput" type="text" autocomplete="off" placeholder="Type your guess…">
+                  <button type="submit" aria-label="Submit guess">→</button>
+                </div>
+                <p class="guess-message" id="guessMessage" aria-live="polite"></p>
+              </form>
+            </section>
+
+            <button class="hint-button" id="hintButton" type="button">
+              <span class="bulb" aria-hidden="true">✦</span>
+              Reveal a word
+            </button>
+            <button class="reveal-all-button" id="revealAllButton" type="button">
+              <span aria-hidden="true">✺</span>
+              Reveal all words
+            </button>
+          </aside>
+        </div>
+
+        <section class="result-panel" id="resultPanel" aria-live="polite" hidden>
+          <div class="confetti-mark" aria-hidden="true">✦</div>
+          <div class="result-panel-copy">
+            <p class="eyebrow">Picture revealed</p>
+            <h2 id="resultTitle">You found it!</h2>
+            <p id="resultCopy"></p>
+          </div>
+          <div class="result-actions">
+            <button class="primary-button" id="nextButton" type="button">Next puzzle <span>→</span></button>
+            <button class="secondary-button" id="replayButton" type="button">Play again</button>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="modal" id="howToModal">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
+    <p class="eyebrow">How to play</p>
+    <h2>Words become the picture.</h2>
+    <ol>
+      <li><span>1</span><div><strong>Find a listed word</strong><br>Drag from its first letter to its last. Words may run in any straight direction.</div></li>
+      <li><span>2</span><div><strong>Watch the silhouette emerge</strong><br>Each found word adds a stroke to the hidden picture.</div></li>
+      <li><span>3</span><div><strong>Guess whenever you like</strong><br>You do not need to find every word if you recognize the image early.</div></li>
+    </ol>
+    <button class="primary-button" id="modalDone" type="button">Got it</button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="imageCanvas" hidden></canvas>
+  <script src="app.js"></script>
+</body>
+</html>
